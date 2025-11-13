@@ -57,8 +57,18 @@ func printEvents(calendar *eventCalendar) {
    fmt.Println()
 }
 
-
-
+func ErrorHandler() {
+   fmt.Println("Event Calendar Manager")
+   fmt.Println("\nUsage:")
+   fmt.Println("  go run hello.go -action=<action> -name=<name> -date=<date> [-info=<info>]")
+   fmt.Println("\nActions:")
+   fmt.Println("  add     - Add a new event")
+   fmt.Println("  remove  - Remove an existing event")
+   fmt.Println("  print   - Display all events")
+   fmt.Println("\nFlags:")
+   flag.PrintDefaults()
+   fmt.Println("\nDate formats: dd.mm.yyyy, dd/mm/yyyy, dd-mm-yyyy, dd:mm:yyyy")
+}
 func main() {
    action := flag.String("action", "", "add, remove or print")
    name := flag.String("name", "", "name of the event")
@@ -91,15 +101,18 @@ func main() {
    var file *os.File
 
    if *name == "" && *action != "print"{
-      goto ErrorHandler
+      ErrorHandler()
+      return
    }
 
    parsedDate, err = parseDate(date)
    if err != nil && *action != "print"{
-      goto ErrorHandler
+      ErrorHandler()
+      return
    }
    if *action != "add" && *action != "remove" && *action != "print" {
-      goto ErrorHandler
+      ErrorHandler()
+      return
    }
 
    fmt.Print("Username:")
@@ -161,15 +174,5 @@ func main() {
 
    return
 
-ErrorHandler:
-   fmt.Println("Event Calendar Manager")
-   fmt.Println("\nUsage:")
-   fmt.Println("  go run hello.go -action=<action> -name=<name> -date=<date> [-info=<info>]")
-   fmt.Println("\nActions:")
-   fmt.Println("  add     - Add a new event")
-   fmt.Println("  remove  - Remove an existing event")
-   fmt.Println("  print   - Display all events")
-   fmt.Println("\nFlags:")
-   flag.PrintDefaults()
-   fmt.Println("\nDate formats: dd.mm.yyyy, dd/mm/yyyy, dd-mm-yyyy, dd:mm:yyyy")
+
 }
